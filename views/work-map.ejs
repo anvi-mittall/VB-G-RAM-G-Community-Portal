@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<main>
+  <section class="page-hero compact">
+    <div class="container">
+      <span class="eyebrow">LOCATION VIEW</span>
+      <h1>My Work <em>Map.</em></h1>
+      <p>Explore the approximate locations you selected for your own demo work requests.</p>
+    </div>
+  </section>
+  <section class="section container work-map-section">
+    <div class="map-panel-head">
+      <div><span class="eyebrow">YOUR SAVED LOCATIONS</span><h2>Work locations at a glance</h2><p class="muted">Select a marker to see its request details. Use the map controls to zoom and explore.</p></div>
+      <div class="map-count"><strong><%= locations.length %></strong><span>Mapped requests</span></div>
+    </div>
+    <div class="work-map-frame">
+      <div id="my-work-map" class="work-map work-map-large" role="application" aria-label="Map of your saved demo work locations"></div>
+      <% if (!locations.length) { %>
+        <div class="map-empty-state"><span class="map-empty-icon">⌖</span><strong>No mapped work requests yet</strong><p>Submit a work request and select an approximate location on the map. It will appear here.</p><a class="btn btn-primary" href="/apply">＋ Add a work location</a></div>
+      <% } %>
+    </div>
+    <div class="map-legend"><span><i></i> Saved demo work locations</span><span>Map data © OpenStreetMap contributors</span></div>
+    <p class="form-footnote">This map is for educational demonstration only. Do not use it for emergency or official navigation, and do not mark your home address.</p>
+    <script id="work-map-data" type="application/json"><%- JSON.stringify(locations).replace(/</g, '\\u003c') %></script>
+  </section>
+</main>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/my-work-map.js" defer></script>
+<%- include('partials/footer') %>

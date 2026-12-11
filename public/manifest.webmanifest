@@ -1,0 +1,12 @@
+{
+  "name": "VB-G RAM G Community Portal Demo",
+  "short_name": "VB-G RAM G Demo",
+  "description": "Educational rural community work management portal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1769aa",
+  "icons": [
+    { "src": "/images/logo.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
